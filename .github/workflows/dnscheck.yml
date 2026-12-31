@@ -1,0 +1,15 @@
+name: DNS check
+on: { push: { branches: ['claude/**'] } }
+permissions: {}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set +e
+          command -v dig >/dev/null || (sudo apt-get update -qq && sudo apt-get install -qq -y bind9-dnsutils >/dev/null)
+          echo "OUT registry: $(dig +norec +noall +authority reloptica.com NS @a.gtld-servers.net | tr '\n\t' '; ')"
+          for r in 1.1.1.1 8.8.8.8 9.9.9.9; do echo "OUT $r: $(dig +short reloptica.com NS @$r | tr '\n' ' ') A $(dig +short reloptica.com A @$r | tr '\n' ' ')"; done
+          for h in reloptica.com www.reloptica.com; do echo "OUT cf $h: $(dig +short $h A @sierra.ns.cloudflare.com | tr '\n' ' ')"; done
+          ip=$(dig +short reloptica.com A @sierra.ns.cloudflare.com | head -1); [ -z "$ip" ] && ip=$(dig +short www.reloptica.com A @sierra.ns.cloudflare.com | head -1)
+          for u in https://reloptica.com/ https://www.reloptica.com/en/?a=1 http://reloptica.com/ http://www.reloptica.com/; do h=$(echo $u | cut -d/ -f3); echo "OUT $u $(curl -s -o /dev/null -m 15 -w '%{http_code} %{redirect_url} ssl=%{ssl_verify_result} %{errormsg}' --resolve $h:443:$ip --resolve $h:80:$ip $u)"; done
