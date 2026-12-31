@@ -1,0 +1,16 @@
+name: Secret location check
+on: { push: { branches: ['claude/**'] } }
+permissions: {}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { place: [production, preview] } }
+    environment: ${{ matrix.place }}
+    steps:
+      - run: |
+          echo "secret token: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}"
+          echo "secret account: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}"
+          echo "variable token: ${{ vars.CLOUDFLARE_API_TOKEN != '' }}"
+          echo "variable account: ${{ vars.CLOUDFLARE_ACCOUNT_ID != '' }}"
+          echo "other names token: ${{ secrets.CF_API_TOKEN != '' || secrets.CLOUDFLARE_TOKEN != '' || secrets.API_TOKEN != '' || secrets.CLOUDFLARE_API != '' || secrets.CLOUDFLARE_API_KEY != '' || secrets.CLOUDFARE_API_TOKEN != '' }}"
+          echo "other names account: ${{ secrets.CF_ACCOUNT_ID != '' || secrets.ACCOUNT_ID != '' || secrets.CLOUDFLARE_ACCOUNT != '' || secrets.CLOUDFLARE_ID != '' || secrets.CLOUDFARE_ACCOUNT_ID != '' }}"
