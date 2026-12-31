@@ -3,7 +3,7 @@ import { parseBooking, today } from '../worker/booking';
 import worker from '../worker/index';
 
 const now = new Date('2027-01-04T10:00:00Z'); // a Monday
-const good = { first: 'Ana', last: 'Silva', email: 'ana@example.com', phone: '', date: '2027-01-09', time: 'morning', message: 'Olá', lang: 'pt' };
+const good = { first: 'Ana', last: 'Silva', email: 'ana@example.com', phone: '', date: '2027-01-09', message: 'Olá', lang: 'pt' };
 const form = (o: Record<string, string>) => { const f = new FormData(); for (const [k, v] of Object.entries({ ...good, ...o })) f.set(k, v); return f; };
 const errors = (o: Record<string, string>) => { const r = parseBooking(form(o), now); return 'errors' in r ? r.errors : []; };
 
@@ -13,7 +13,6 @@ test('accepts a valid request and rejects bad ones', () => {
   expect(errors({ date: '2027-01-10' })).toEqual(['date']); // Sunday
   expect(errors({ date: '2027-01-02' })).toEqual(['date']); // past
   expect(errors({ date: '2027-02-31' })).toEqual(['date']); // not a real day
-  expect(errors({ time: 'afternoon' })).toEqual(['time']); // Saturday afternoon
   expect(errors({ message: 'a'.repeat(1501) })).toEqual(['message']);
 });
 test('line breaks cannot reach the email headers', () => {

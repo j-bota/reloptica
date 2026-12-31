@@ -6,7 +6,7 @@ Built with [Astro](https://astro.build) as plain HTML pages and hosted on Cloudf
 
 | To change | Edit |
 |---|---|
-| Hours, phone, address, links, "free" exam wording | `src/data/site.ts` (hours are also written out in both `src/i18n` files) |
+| Hours, phone, address, links, "free" exam wording, legal name and NIF | `src/data/site.ts` (hours are also written out in both `src/i18n` files) |
 | Text | `src/i18n/pt.ts` and `src/i18n/en.ts` |
 | Brands | `src/data/brands.ts`, logos in `src/assets/brands` |
 | Photos | `src/assets` |

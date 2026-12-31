@@ -2,6 +2,8 @@
 export const site = {
   url: 'https://reloptica.com',
   name: 'Relóptica',
+  /** Who legally answers for the business, shown on the privacy pages. */
+  legal: { name: 'Jose Laginha Duarte, Cabeça de Casal da Herança', nif: '744816769' },
   founded: '1962-05-12',
   phone: { display: '+351 289 462 437', href: 'tel:+351289462437', e164: '+351289462437' },
   whatsapp: 'https://wa.me/351965772578',
