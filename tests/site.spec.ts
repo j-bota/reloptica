@@ -10,11 +10,11 @@ const violations = async (page: Page) => {
 };
 
 for (const path of pages) {
-  test(`${path} loads cleanly, is accessible and has correct search tags`, async ({ page }) => {
+  test(`${path} loads cleanly, is accessible and has correct search tags`, async ({ page, baseURL }) => {
     const problems: string[] = []; const outside: string[] = [];
     page.on('pageerror', (e) => problems.push(e.message));
     page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
-    page.on('request', (r) => { if (!r.url().startsWith('http://localhost:8787') && !r.url().startsWith('data:')) outside.push(r.url()); });
+    page.on('request', (r) => { if (!r.url().startsWith(baseURL!) && !r.url().startsWith('data:')) outside.push(r.url()); });
     const res = await page.goto(path);
     expect(res!.status()).toBe(200);
     expect(res!.headers()['content-security-policy']).toContain("default-src 'self'");

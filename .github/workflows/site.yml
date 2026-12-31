@@ -4,6 +4,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+defaults:
+  run:
+    shell: bash # Fails a step when any command in a pipe fails.
 concurrency:
   group: site-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
