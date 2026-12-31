@@ -49,3 +49,22 @@ test('works without JavaScript', async () => {
   expect(r.status).toBe(303);
   expect(r.headers.get('Location')).toBe('https://reloptica.com/en/request-received/');
 });
+test('limits repeated requests, but a limiter fault never blocks a booking', async () => {
+  const post = async (limit: (o: { key: string }) => Promise<{ success: boolean }>) => {
+    const sent: any[] = [];
+    const req = new Request('https://reloptica.com/api/booking', { method: 'POST', body: form({ date: '' }), headers: { Origin: 'https://reloptica.com', Accept: 'application/json', 'CF-Connecting-IP': '192.0.2.1' } });
+    const r: Response = await (worker.fetch as any)(req, { BOOKING_TO: 'shop@example.com', BOOKING_FROM: 'site@example.com', BOOKING_EMAIL: { send: async (m: any) => sent.push(m) }, BOOKING_LIMIT: { limit } }, {});
+    return [r.status, sent.length];
+  };
+  const keys: string[] = [];
+  expect(await post(async ({ key }) => { keys.push(key); return { success: false }; })).toEqual([429, 0]);
+  expect(keys).toEqual(['192.0.2.1']);
+  expect(await post(async () => ({ success: true }))).toEqual([200, 1]);
+  expect(await post(async () => { throw new Error('x'); })).toEqual([200, 1]);
+});
+test('refuses an oversized body that does not state its length', async () => {
+  const body = new Blob(['a'.repeat(50_000)]).stream();
+  const req = new Request('https://reloptica.com/api/booking', { method: 'POST', body, duplex: 'half', headers: { Origin: 'https://reloptica.com', 'Content-Type': 'application/x-www-form-urlencoded' } } as RequestInit);
+  expect(req.headers.get('Content-Length')).toBeNull();
+  expect(((await (worker.fetch as any)(req, {}, {})) as Response).status).toBe(413);
+});
