@@ -19,8 +19,7 @@ const en = t.lang === 'en';
         <div class="field"><label for={`b-${n}`}>{f[n]} {n === 'phone' && <span>{f.optional}</span>}</label>
           <input id={`b-${n}`} name={n} type={type} autocomplete={ac} maxlength={max} required={n !== 'phone'} aria-describedby={`e-${n}`} /><p class="error" id={`e-${n}`}></p></div>
       ))}
-      <div class="field"><label for="b-date">{f.date} <span>{f.optional}</span></label><input id="b-date" name="date" type="date" aria-describedby="e-date" /><p class="error" id="e-date"></p></div>
-      <div class="field"><label for="b-time">{f.time}</label><select id="b-time" name="time" aria-describedby="e-time">{f.times.map(([v, l]) => <option value={v}>{l}</option>)}</select><p class="error" id="e-time"></p></div>
+      <div class="field wide"><label for="b-date">{f.date} <span>{f.optional}</span></label><input id="b-date" name="date" type="date" aria-describedby="e-date" /><p class="error" id="e-date"></p></div>
       <div class="field wide"><label for="b-message">{f.message} <span>{f.optional}</span></label><textarea id="b-message" name="message" rows="3" maxlength="1500" aria-describedby="b-note e-message"></textarea><p class="error" id="e-message"></p></div>
       <p class="wide note" id="b-note">{f.note} <a href={t.footer.privacyHref}>{f.privacy}</a>.</p>
       <button class="button light wide" type="submit">{f.submit}</button>

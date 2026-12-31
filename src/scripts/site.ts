@@ -42,16 +42,14 @@ if (form) {
     const i = field(n), v = i.value.trim();
     if (i.required && !v) return text.required;
     if (n === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return text.email;
-    const day = field('date').value ? new Date(`${field('date').value}T12:00:00Z`).getUTCDay() : -1;
-    if (n === 'date' && v) return v < today ? text.date : day === 0 ? text.sunday : '';
-    if (n === 'time' && day === 6 && v === 'afternoon') return text.saturday;
+    if (n === 'date' && v) return v < today ? text.date : new Date(`${v}T12:00:00Z`).getUTCDay() === 0 ? text.sunday : '';
     return '';
   };
   const show = (n: string, msg: string) => {
     document.getElementById(`e-${n}`)!.textContent = msg;
     if (msg) field(n).setAttribute('aria-invalid', 'true'); else field(n).removeAttribute('aria-invalid');
   };
-  const names = ['first', 'last', 'email', 'date', 'time'];
+  const names = ['first', 'last', 'email', 'date'];
   // Re-check only fields already marked wrong, while typing. Doing it on blur would move the button away mid-click.
   form.addEventListener('input', () => names.forEach((n) => { if (field(n).hasAttribute('aria-invalid')) show(n, problem(n)); }));
 
