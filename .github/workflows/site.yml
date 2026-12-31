@@ -40,7 +40,7 @@ jobs:
         id: access
         run: |
           if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"
-          else echo "::notice::Cloudflare secrets are not set, so nothing was published. See docs/OPERATIONS.md."; fi
+          else echo "::notice::Cloudflare secrets are not set, so nothing was published. See docs/CLOUDFLARE.md."; fi
       - if: steps.access.outputs.ready
         uses: actions/checkout@v7
       - if: steps.access.outputs.ready

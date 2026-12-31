@@ -19,4 +19,4 @@ npm run start    # run as on Cloudflare, at http://localhost:8787
 npm run check && npm run build && npm test
 ```
 
-Go-live, rollback and maintenance: [docs/OPERATIONS.md](docs/OPERATIONS.md). The original site is kept in the first commit.
+Cloudflare setup: [docs/CLOUDFLARE.md](docs/CLOUDFLARE.md). Rollback and maintenance: [docs/OPERATIONS.md](docs/OPERATIONS.md). The original site is kept in the first commit.
