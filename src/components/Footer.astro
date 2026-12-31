@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/photos/logo-white.png';
+import { site } from '../data/site';
+import type { Copy } from '../i18n/pt';
+interface Props { t: Copy }
+const { t } = Astro.props;
+const a = site.address;
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <Image src={logo} alt="Relóptica" width={164} densities={[1, 2]} />
+    <p>{t.footer.tag}<br />{a.street}, {a.postalCode} {a.city}</p>
+    <ul>
+      <li><a href={site.instagram} rel="noopener">Instagram</a></li>
+      <li><a href={site.facebook} rel="noopener">Facebook</a></li>
+      <li><a href={t.footer.privacyHref}>{t.footer.privacy}</a></li>
+      <li><a href={site.complaints} rel="noopener">{t.footer.complaints}</a></li>
+    </ul>
+    <p class="copy">© {new Date().getFullYear()} Relóptica</p>
+  </div>
+</footer>
+<nav class="quick" aria-label={t.quick}>
+  <a href={site.phone.href}>{t.call}</a>
+  <a href={site.whatsapp} rel="noopener">WhatsApp</a>
+</nav>

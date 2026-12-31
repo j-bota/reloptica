@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { pt } from '../i18n/pt';
+import { site } from '../data/site';
+const a = site.address;
+---
+<Base t={pt} title="Política de privacidade | Relóptica" description="Como a Relóptica trata os dados pessoais enviados através deste site." path="/privacidade/" alt={{ pt: '/privacidade/', en: '/en/privacy/' }}>
+  <article class="wrap band prose">
+    <h1>Política de privacidade</h1>
+    <h2>Quem é responsável pelos seus dados</h2>
+    <p>Relóptica, {a.street}, {a.postalCode} {a.city}, Portugal. Contacto: <a href={`mailto:${site.email}`}>{site.email}</a> ou <a href={site.phone.href}>{site.phone.display}</a>.</p>
+    <h2>Que dados recolhemos e para quê</h2>
+    <p>Quando pede uma marcação, recebemos o nome, o e-mail e, se os indicar, o telefone, o dia e período preferidos e a mensagem. Usamos estes dados apenas para responder ao pedido e combinar a visita. O fundamento legal são as diligências prévias à prestação do serviço, a seu pedido (artigo 6.º, n.º 1, alínea b) do RGPD).</p>
+    <p>Pedimos que não inclua informação clínica no formulário. Se for necessária, será tratada na loja.</p>
+    <h2>Quem recebe os dados</h2>
+    <p>O pedido é enviado por e-mail para a loja. O site é alojado pela Cloudflare e a caixa de correio é da Google. Estes prestadores podem tratar dados fora da União Europeia, com as garantias previstas no RGPD. O site não guarda uma cópia do pedido. Não vendemos dados nem os usamos para publicidade.</p>
+    <h2>Durante quanto tempo</h2>
+    <p>Conservamos o pedido enquanto for necessário para lhe responder e gerir a marcação. Depois é eliminado, salvo obrigação legal em contrário.</p>
+    <h2>Cookies e serviços externos</h2>
+    <p>Este site não usa cookies de publicidade nem de análise. O mapa do Google só é carregado se carregar em «Mostrar mapa». O WhatsApp, o Instagram e o Facebook só recebem dados se abrir essas ligações.</p>
+    <h2>Os seus direitos</h2>
+    <p>Pode pedir o acesso, a retificação, o apagamento, a limitação ou a portabilidade dos seus dados, ou opor-se ao tratamento, através dos contactos acima. Pode também apresentar queixa à <a href="https://www.cnpd.pt/" rel="noopener">Comissão Nacional de Proteção de Dados</a>.</p>
+  </article>
+</Base>

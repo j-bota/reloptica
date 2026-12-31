@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { en } from '../../i18n/en';
+import { site } from '../../data/site';
+const a = site.address;
+---
+<Base t={en} title="Privacy policy | Relóptica" description="How Relóptica handles the personal data sent through this website." path="/en/privacy/" alt={{ pt: '/privacidade/', en: '/en/privacy/' }}>
+  <article class="wrap band prose">
+    <h1>Privacy policy</h1>
+    <h2>Who is responsible for your data</h2>
+    <p>Relóptica, {a.street}, {a.postalCode} {a.city}, Portugal. Contact: <a href={`mailto:${site.email}`}>{site.email}</a> or <a href={site.phone.href}>{site.phone.display}</a>.</p>
+    <h2>What we collect and why</h2>
+    <p>When you request an appointment we receive your name, your email and, if you give them, your phone, preferred day and time, and message. We use this data only to answer your request and arrange the visit. The legal basis is taking steps at your request before providing a service (Article 6(1)(b) GDPR).</p>
+    <p>Please leave medical details out of the form. If they are needed, we will deal with them in the shop.</p>
+    <h2>Who receives the data</h2>
+    <p>Your request is sent to the shop by email. The website is hosted by Cloudflare and the mailbox is provided by Google. These providers may process data outside the European Union, under the safeguards set by the GDPR. The website keeps no copy of your request. We do not sell data or use it for advertising.</p>
+    <h2>How long we keep it</h2>
+    <p>We keep your request for as long as we need it to answer you and manage the appointment. It is then deleted, unless the law requires otherwise.</p>
+    <h2>Cookies and outside services</h2>
+    <p>This website uses no advertising or analytics cookies. The Google map loads only if you press “Show map”. WhatsApp, Instagram and Facebook receive data only if you open those links.</p>
+    <h2>Your rights</h2>
+    <p>You can ask to access, correct, erase, restrict or transfer your data, or object to its use, through the contacts above. You can also complain to the <a href="https://www.cnpd.pt/" rel="noopener">Portuguese data protection authority (CNPD)</a>.</p>
+  </article>
+</Base>

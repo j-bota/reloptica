@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/photos/logo.png';
+import type { Copy } from '../i18n/pt';
+interface Props { t: Copy; otherHref: string }
+const { t, otherHref } = Astro.props;
+const links = [['colecoes', t.nav.collections], ['marcas', t.nav.brands], ['servicos', t.nav.services], ['historia', t.nav.history], ['contactos', t.nav.contact]];
+---
+<header class="site-header">
+  <a class="logo" href={t.home}><Image src={logo} alt="Relóptica" width={164} densities={[1, 2]} loading="eager" /></a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true"></span>{t.menu}</button>
+  <nav id="menu" aria-label={t.mainNav}>
+    <ul>{links.map(([id, label]) => <li><a href={`${t.home}#${id}`}>{label}</a></li>)}</ul>
+    <a class="lang" href={otherHref} lang={t.other.lang} hreflang={t.other.lang}><span aria-hidden="true">{t.other.label}</span><span class="sr">{t.other.name}</span></a>
+    <a class="button" href={`${t.home}#marcacoes`}>{t.book}</a>
+  </nav>
+</header>

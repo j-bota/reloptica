@@ -1,0 +1,121 @@
+---
+import { Image, Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Booking from './Booking.astro';
+import hero from '../assets/photos/hero.jpg';
+import agenda from '../assets/photos/agenda-1962.jpg';
+import team from '../assets/photos/team-60-years.jpg';
+import men from '../assets/insta/insta-10.jpg';
+import women from '../assets/insta/insta-03.jpg';
+import kids from '../assets/insta/insta-01.jpg';
+import { brands, logoOf, portraitOf, type Collection } from '../data/brands';
+import { homeGraph } from '../data/schema';
+import { site } from '../data/site';
+import type { Copy } from '../i18n/pt';
+
+interface Props { t: Copy }
+const { t } = Astro.props;
+const covers = { men, women, kids };
+const kinds = ['men', 'women', 'kids'] as Collection[];
+const posts = Object.values(import.meta.glob('../assets/insta/*.jpg', { eager: true }) as Record<string, { default: ImageMetadata }>).map((m) => m.default);
+const groups = [[t.brands.eyewear, brands.filter((b) => !b.lens)], [t.brands.lenses, brands.filter((b) => b.lens)]] as const;
+const a = site.address;
+---
+<Base t={t} title={t.title} description={t.description} path={t.home} alt={{ pt: '/', en: '/en/' }} jsonLd={homeGraph(t)}>
+  <section class="hero">
+    <Picture src={hero} alt="" formats={['avif', 'webp']} widths={[480, 720, 1080]} sizes="100vw" quality={55} loading="eager" fetchpriority="high" decoding="sync" />
+    <div class="hero-text">
+      <h1><span class="kicker">{t.hero.kicker}</span> {t.hero.a} <em>{t.hero.b}</em></h1>
+      <p>{t.hero.sub}</p>
+      <div class="actions"><a class="button light" href="#marcacoes">{t.book}</a><a class="button ghost" href="#colecoes">{t.hero.collections}</a></div>
+    </div>
+  </section>
+  <div class="facts"><a href={site.directions} rel="noopener">{a.street}, {a.city}</a><a href={site.phone.href}>{site.phone.display}</a><span>{t.hoursShort}</span></div>
+
+  <section class="wrap band" id="colecoes">
+    <p class="kicker">{t.collections.kicker}</p><h2>{t.collections.title}</h2>
+    <div class="cards">
+      {kinds.map((k) => (
+        <article class="card">
+          <Picture src={covers[k]} alt={t.collections[k].alt} formats={['avif', 'webp']} widths={[400]} sizes="(max-width: 700px) 100vw, 33vw" />
+          <div>
+            <h3>{t.collections[k].name}</h3><p>{t.collections[k].text}</p>
+            <button type="button" class="button light" data-dialog={`d-${k}`} aria-haspopup="dialog">{t.collections.open}<span class="sr">: {t.collections[k].name}</span></button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  {kinds.map((k) => (
+    <dialog id={`d-${k}`} aria-labelledby={`t-${k}`}>
+      <div class="dialog-head"><h2 id={`t-${k}`}>{t.collections[k].name}</h2><button type="button" class="close" data-close>{t.collections.close}</button></div>
+      <ul class="brand-cards">
+        {brands.filter((b) => b.for.includes(k)).map((b) => {
+          const logo = logoOf(b.slug); const face = k === 'men' && portraitOf(b.slug);
+          return <li class:list={{ photo: face }}>
+            {face && <Image class="face" src={face} alt="" width={300} />}
+            {logo ? <Image class="mark" src={logo} alt={b.name} /> : <span class="mark-text">{b.name}</span>}
+          </li>;
+        })}
+      </ul>
+    </dialog>
+  ))}
+
+  <section class="band mist" id="marcas"><div class="wrap">
+    <h2>{t.brands.title}</h2>
+    {groups.map(([label, list]) => <><h3 class="group">{label}</h3>
+      <ul class="logos">{list.map((b) => { const logo = logoOf(b.slug); return <li>{logo ? <Image src={logo} alt={b.name} /> : <span class="mark-text">{b.name}</span>}</li>; })}</ul></>)}
+  </div></section>
+
+  <section class="wrap band" id="servicos">
+    <p class="kicker">{t.services.kicker}</p><h2>{t.services.title}</h2>
+    <ul class="services">{t.services.items.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}</ul>
+  </section>
+
+  <section class="band mist" id="historia"><div class="wrap split">
+    <div>
+      <p class="kicker">{t.history.kicker}</p><h2>{t.history.a} <em>{t.history.b}</em></h2>
+      <p class="lead">{t.history.lead}</p>
+      {t.history.body.map((p) => <p>{p}</p>)}
+      <dl class="stats">{t.history.stats.map(([n, l]) => <div><dt>{l}</dt><dd>{n}</dd></div>)}</dl>
+    </div>
+    <figure>
+      <div class="pair">
+        <Picture src={agenda} alt={t.history.alt[0]} formats={['avif', 'webp']} widths={[320, 640]} sizes="(max-width: 900px) 50vw, 300px" />
+        <Picture src={team} alt={t.history.alt[1]} formats={['avif', 'webp']} widths={[320, 640]} sizes="(max-width: 900px) 50vw, 300px" />
+      </div>
+      <figcaption>{t.history.caption}</figcaption>
+    </figure>
+  </div></section>
+
+  <section class="band insta" aria-labelledby="insta">
+    <div class="wrap insta-head">
+      <div><p class="kicker">{t.insta.kicker}</p><h2 id="insta">@reloptica_loule</h2></div>
+      <div class="actions"><button type="button" class="arrow" data-scroll="-1" aria-label={t.insta.prev}>←</button><button type="button" class="arrow" data-scroll="1" aria-label={t.insta.next}>→</button><a class="button outline" href={site.instagram} rel="noopener">{t.insta.view}</a></div>
+    </div>
+    <div class="strip" tabindex="0" role="region" aria-label={t.insta.list}>{posts.map((p) => <Image src={p} alt="" width={260} densities={[1, 1.5]} />)}</div>
+  </section>
+
+  <Booking t={t} />
+
+  <section class="wrap band" id="perguntas">
+    <h2>{t.faq.title}</h2>
+    <div class="faq">{t.faq.items.map(([q, r]) => <details><summary>{q}</summary><p>{r}</p></details>)}</div>
+  </section>
+
+  <section class="contact mist" id="contactos">
+    <div class="contact-text">
+      <p class="kicker">{t.contact.kicker}</p><h2>{t.contact.title}</h2>
+      <dl>
+        <div><dt>{t.contact.address}</dt><dd>{a.street}<br />{a.postalCode} {a.city}, Portugal</dd></div>
+        <div><dt>{t.contact.hours}</dt><dd><ul>{t.contact.hoursList.map(([d, h]) => <li><span>{d}</span> {h}</li>)}</ul></dd></div>
+        <div><dt>{t.contact.phone}</dt><dd><a href={site.phone.href}>{site.phone.display}</a><small>{t.contact.phoneNote}</small></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href={site.whatsapp} rel="noopener">+351 965 772 578</a></dd></div>
+        <div><dt>{t.contact.email}</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+      </dl>
+    </div>
+    <div class="map" data-src={site.mapEmbed} data-title={t.contact.mapTitle}>
+      <div><a class="button" href={site.directions} rel="noopener">{t.contact.directions}</a><button type="button" class="button outline" hidden>{t.contact.map}</button><p>{t.contact.mapNote}</p></div>
+    </div>
+  </section>
+</Base>

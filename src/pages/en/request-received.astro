@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import { en as t } from '../../i18n/en';
+---
+<Base t={t} title={`${t.form.okTitle} | Relóptica`} path={t.received} alt={{ pt: '/pedido-recebido/', en: '/en/request-received/' }} noindex>
+  <article class="wrap band prose"><h1>{t.form.okTitle}</h1><p>{t.form.ok}</p><p><a class="button" href={t.home}>Relóptica</a></p></article>
+</Base>

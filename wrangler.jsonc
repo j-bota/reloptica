@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "reloptica",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": { "binding": "ASSETS", "directory": "./dist", "not_found_handling": "404-page", "html_handling": "force-trailing-slash" },
+  "observability": { "enabled": true },
+  "vars": { "BOOKING_TO": "relopticajld@gmail.com", "BOOKING_FROM": "marcacoes@reloptica.com" }
+  // Added at go-live, once the domain is on Cloudflare (see docs/OPERATIONS.md):
+  // "send_email": [{ "name": "BOOKING_EMAIL", "destination_address": "relopticajld@gmail.com" }],
+  // "routes": [{ "pattern": "reloptica.com", "custom_domain": true }]
+}

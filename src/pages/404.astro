@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { en } from '../i18n/en';
+import { pt } from '../i18n/pt';
+---
+<Base t={pt} title="Página não encontrada | Relóptica" path="/404/" noindex>
+  <article class="wrap band prose">
+    <h1>{pt.notFound}</h1>
+    <p>O endereço pode ter mudado. <a href="/">Ir para a página inicial</a>.</p>
+    <p lang="en">{en.notFound}. <a href="/en/">Go to the English home page</a>.</p>
+  </article>
+</Base>
