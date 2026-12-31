@@ -105,7 +105,7 @@ Wait until the domain is **Active**.
 
 ### The main address
 
-This is a code change, so the setting is kept with the site. In `wrangler.jsonc`, add this after `vars`, with a comma after the `vars` line:
+This setting is kept with the site, in `wrangler.jsonc`:
 
 ```jsonc
 "routes": [{ "pattern": "reloptica.com", "custom_domain": true }]
