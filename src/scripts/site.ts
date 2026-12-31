@@ -12,6 +12,15 @@ document.querySelectorAll<HTMLElement>('[data-dialog]').forEach((b) =>
 document.querySelectorAll('dialog').forEach((d) =>
   d.addEventListener('click', (e) => { if (e.target === d || (e.target as Element).closest('[data-close]')) d.close(); }));
 
+// Hero lens: follows the pointer or finger. Without this script it rests over a frame.
+const view = document.querySelector<HTMLElement>('.lens-view');
+view?.addEventListener('pointermove', (e) => {
+  const r = view.getBoundingClientRect();
+  view.classList.add('held');
+  view.style.setProperty('--x', `${((e.clientX - r.left) / r.width) * 100}%`);
+  view.style.setProperty('--y', `${((e.clientY - r.top) / r.height) * 100}%`);
+});
+
 // Photo strip
 const strip = document.querySelector<HTMLElement>('.strip');
 document.querySelectorAll<HTMLElement>('[data-scroll]').forEach((b) =>

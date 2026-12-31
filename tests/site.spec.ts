@@ -96,3 +96,11 @@ test('structured data matches the visible facts', async ({ page }) => {
   await expect(page.locator('#contactos')).toContainText('9:00–18:30');
   await expect(page.locator('#contactos')).toContainText('8100-683');
 });
+
+test('the hero lens follows the pointer', async ({ page }) => {
+  await page.goto('/');
+  const view = page.locator('.lens-view');
+  const box = (await view.boundingBox())!;
+  await view.dispatchEvent('pointermove', { clientX: box.x + box.width * 0.75, clientY: box.y + box.height * 0.5 });
+  await expect.poll(() => page.locator('.ring').evaluate((r) => { const a = r.getBoundingClientRect(), b = r.parentElement!.getBoundingClientRect(); return Math.round((a.x + a.width / 2 - b.x) / b.width * 100); })).toBe(75);
+});

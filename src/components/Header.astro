@@ -4,7 +4,7 @@ import logo from '../assets/photos/logo.png';
 import type { Copy } from '../i18n/pt';
 interface Props { t: Copy; otherHref: string }
 const { t, otherHref } = Astro.props;
-const links = [['colecoes', t.nav.collections], ['marcas', t.nav.brands], ['servicos', t.nav.services], ['historia', t.nav.history], ['contactos', t.nav.contact]];
+const links = [['historia', t.nav.history], ['servicos', t.nav.services], ['colecoes', t.nav.collections], ['marcas', t.nav.brands], ['contactos', t.nav.contact]];
 ---
 <header class="site-header">
   <a class="logo" href={t.home}><Image src={logo} alt="Relóptica" width={164} densities={[1, 2]} loading="eager" /></a>

@@ -9,9 +9,13 @@ const f = t.form;
 const en = t.lang === 'en';
 ---
 <section class="booking" id="marcacoes">
-  <Picture src={photo} alt="" formats={['avif', 'webp']} widths={[480, 900]} sizes="50vw" />
+  <div class="booking-side">
+    <h2>{f.title}</h2><p>{f.intro}</p>
+    <p class="direct">{f.direct}</p>
+    <div class="actions"><a class="button ghost" href={site.whatsapp} rel="noopener">WhatsApp</a><a class="button ghost" href={site.phone.href}>{site.phone.display}</a></div>
+    <Picture src={photo} alt="" formats={['avif', 'webp']} widths={[480, 900]} sizes="(max-width: 900px) 1px, 45vw" />
+  </div>
   <div class="booking-body">
-    <p class="kicker">{f.kicker}</p><h2>{f.title}</h2><p>{f.intro}</p>
     <form method="post" action="/api/booking" data-errors={JSON.stringify(f.errors)} data-sending={f.sending}>
       <input type="hidden" name="lang" value={en ? 'en' : 'pt'} />
       <p class="trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></p>
@@ -22,7 +26,7 @@ const en = t.lang === 'en';
       <div class="field wide"><label for="b-date">{f.date} <span>{f.optional}</span></label><input id="b-date" name="date" type="date" aria-describedby="e-date" /><p class="error" id="e-date"></p></div>
       <div class="field wide"><label for="b-message">{f.message} <span>{f.optional}</span></label><textarea id="b-message" name="message" rows="3" maxlength="1500" aria-describedby="b-note e-message"></textarea><p class="error" id="e-message"></p></div>
       <p class="wide note" id="b-note">{f.note} <a href={t.footer.privacyHref}>{f.privacy}</a>.</p>
-      <button class="button light wide" type="submit">{f.submit}</button>
+      <button class="button sun wide" type="submit">{f.submit}</button>
       <div class="wide failed" role="alert" hidden><p>{f.fail}</p><div class="actions"><a class="button light" href={site.phone.href}>{site.phone.display}</a><a class="button ghost" data-wa={site.whatsapp} href={site.whatsapp} rel="noopener">{f.wa}</a></div></div>
     </form>
     <div class="received" tabindex="-1" hidden><h3>{f.okTitle}</h3><p>{f.ok}</p></div>
